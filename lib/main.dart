@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'views/main_app_layout.dart';
+import 'views/auth/login_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,45 +17,49 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.lightGreen),
       ),
-      home: const WelcomePage(),
+      home: const EntryPoint(),
     );
   }
 }
 
-/// Page de démarrage
-class WelcomePage extends StatelessWidget {
-  const WelcomePage({super.key});
+/// Page d'entrée qui redirige selon le token
+class EntryPoint extends StatefulWidget {
+  const EntryPoint({super.key});
+
+  @override
+  State<EntryPoint> createState() => _EntryPointState();
+}
+
+class _EntryPointState extends State<EntryPoint> {
+  final _storage = const FlutterSecureStorage();
+  bool _loading = true;
+  bool _isLoggedIn = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkLogin();
+  }
+
+  Future<void> _checkLogin() async {
+    final token = await _storage.read(key: 'accessToken');
+    setState(() {
+      _isLoggedIn = token != null;
+      _loading = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Image.asset(
-                "assets/images/Logo_Artichaut.PNG",
-                width: 200,
-                fit: BoxFit.cover,
-              ),
-              const SizedBox(height: 40),
-              ElevatedButton(
-                onPressed: () {
-                  // Quand on clique, on va vers la page principale
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const MainAppLayout(),
-                    ),
-                  );
-                },
-                child: const Text("Entrer dans l'application"),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    if (_loading) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (_isLoggedIn) {
+      return const MainAppLayout();
+    } else {
+      return const LoginPage();
+    }
   }
 }
