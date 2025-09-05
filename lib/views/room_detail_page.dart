@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../view_model/room_type.dart';
+import 'widget/reserve_button.dart';
+import 'reservation/reservation_form_page.dart';
 
 class RoomDetailPage extends StatelessWidget {
   final RoomType roomType;
@@ -54,6 +56,14 @@ class RoomDetailPage extends StatelessWidget {
                 }).toList(),
               ),
             ],
+            ReserveButton(onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ReservationFormPage(roomType: room, apiClient: ApiClient()),
+                ),
+              );
+            }),
           ],
         ),
       ),

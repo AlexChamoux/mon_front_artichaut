@@ -1,13 +1,20 @@
+import '../view_model/room_type.dart';
 import '../services/room_type_service.dart';
-import 'room_type.dart';
 
 class RoomTypeViewModel {
   final RoomTypeService service;
   List<RoomType> roomTypes = [];
+  String? errorMessage;
 
   RoomTypeViewModel(this.service);
 
   Future<void> fetchRoomTypes() async {
-    roomTypes = await service.getRoomTypes();
+    try {
+      roomTypes = await service.getRoomTypes();
+    } catch (e) {
+      errorMessage = "Erreur chargement types de chambres: $e";
+      roomTypes = [];
+      print(errorMessage);
+    }
   }
 }

@@ -6,6 +6,7 @@ class RoomType {
   final double price;
   final List<String> equipments;
   final String? imagePath;
+  final int hotelId; // ⚠ ajouter ici
 
   RoomType({
     required this.id,
@@ -15,20 +16,21 @@ class RoomType {
     required this.price,
     required this.equipments,
     this.imagePath,
+    required this.hotelId,
   });
 
   factory RoomType.fromJson(Map<String, dynamic> json) {
     return RoomType(
-      id: json['id'],
+      id: json['id'] ?? 0,
       roomType: json['roomType'] ?? '',
       description: json['description'] ?? '',
       area: json['area'] ?? 0,
       price: (json['price'] as num?)?.toDouble() ?? 0,
       equipments: (json['equipments'] as List<dynamic>?)
           ?.map((e) => e.toString())
-          .toList() ??
-          [],
+          .toList() ?? [],
       imagePath: json['imagePath'],
+      hotelId: json['hotelId'] ?? 0, // valeur par défaut si null
     );
   }
 }

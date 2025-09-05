@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../view_model/room_type.dart';
 import 'reserve_button.dart';
+import '../reservation/reservation_form_page.dart';
+
 
 class RoomCard extends StatelessWidget {
   final RoomType roomType;
@@ -37,7 +39,12 @@ class RoomCard extends StatelessWidget {
               Text("Prix : ${roomType.price.toStringAsFixed(2)} € / nuit"),
               const SizedBox(height: 12),
               ReserveButton(onPressed: () {
-                // TODO: action réserver
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => ReservationFormPage(roomType: room, apiClient: ApiClient()),
+                  ),
+                );
               }),
             ],
           ),
